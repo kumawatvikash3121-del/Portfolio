@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .con{
+            max-height: 120vh;
+            padding: 20px 20px;
+            background: rgba(255, 239, 169, 0.151);
+            display: flex;align-items: center;justify-content: center;
+        }
+        .box
+        {
+            min-width: 350px;
+            box-shadow: 0 1px 15px rgba(0,0,0,.25);
+            border-radius: 30px;
+            overflow: hidden;
+            background-color: white;
+        }
+        .t{
+            height: 200px;
+
+        }
+        .menu{
+            padding: 22px 30px 6px 30px; 
+            line-height: 1.7;
+        }
+        .menu p{
+            margin-bottom: 14px;
+        }
+        .tick{
+            padding: 0 30px 0 30px;
+            line-height: 2.7;
+        }
+        .item{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px dashed #b2bec3;
+        }
+        #c1:checked ~ .cut1,
+        #c2:checked ~ .cut2,
+        #c3:checked ~ .cut3,
+        #c4:checked ~ .cut4{
+            text-decoration: line-through;
+            color: #b2bec3;
+        }
+        label,input{
+            cursor: pointer;
+        }
+        .step{
+            padding: 22px 30px 28px 30px;
+            line-height: 1.5;
+        }
+        .step h4{
+            margin-bottom: 8px;
+        }
+        h4{
+            color: orangered;
+            text-transform: uppercase;
+        }
+        li{
+            margin-top: 5px;
+            line-height: 2;
+            list-style-type: none;
+            display: flex;
+            gap: 12px;
+        }
+        .num{
+            background: orangered;
+            display: flex;
+            height: 28px;
+            width: 28px;
+            flex-shrink: 0;
+            display: flex;align-items: center;justify-content: center;
+            /* padding: 0px 10px 0 10px; */
+            border-radius: 99px;
+            margin-top: 6px;
+            color: white;
+            font-weight: 700;
+        }
+        input[type="checkbox"]{
+            accent-color: orangered;
+        }img{
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+}
+    </style>
+</head>
+<body>
+    <div class="con">
+        <div class="box">
+            <div class="t"><img src="pasta.jpg" alt="pasta"></div>
+            <div class="menu">
+            <h2>Vegetable Pasta</h2>
+            <p style="color: #6c757d;">Serves 2 · Easy</p>
+            <h4>Ingredients</h4>
+            </div>
+            <div class="tick">
+                <div class="item">
+                    <input type="checkbox" name="" id="c1">
+                    <span class="cut1"><label for="c1">200 g pasta</label></span>
+                </div>
+                <div class="item">
+                    <input type="checkbox" name="" id="c2">
+                    <span class="cut2"><label for="c2">1 cup chopped vegetables</label></span>
+                </div>
+                <div class="item">
+                    <input type="checkbox" name="" id="c3">
+                    <span class="cut3"><label for="c3">2 tbsp olive oil</label></span>
+                </div>
+                <div class="item">
+                    <input type="checkbox" name="" id="c4">
+                    <span class="cut4"><label for="c4">Salt &amp; pepper</label></span>
+                </div>
+            </div>
+            <div class="step">
+                <h4>STEPS</h4>
+                <ol>
+                    <li><span class="num">1</span>Boil pasta in salted water until tender</li>
+                    <li><span class="num">2</span>Saute vegetables in olive oil for 5 minutes</li>
+                    <li><span class="num">3</span>Toss everything together and season to taste</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

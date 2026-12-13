@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background: #dfe0db;
+  color: #111111;
+  overflow-x: hidden;
+}
+
+/* ---------- navbar ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 500;
+  color: #111111;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+nav a {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.insta {
+  font-size: 14px;
+  margin-left: 6px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 65px;
+  padding: 24px 32px 40px;
+}
+
+/* photo */
+.photo {
+  width: 37%;
+  height: 700px;
+  background: #000000;
+  flex-shrink: 0;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+.line {
+  flex: 1;
+  height: 1px;
+  background: #111111;
+}
+
+.text {
+  font-size: 65px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+h1 b {
+  font-weight: 700;
+}
+
+.arrow {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 6px 692px;
+  font-size: 40px;
+  color: #111111;
+  text-decoration: none;
+  transition: transform .3s ease;
+}
+.arrow:hover {
+  transform: translateY(6px);
+}
+
+/* ---------- RECENT WORK ---------- */
+.work {
+  padding: 90px 32px 60px;
+}
+.work h2 {
+  text-align: center;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 55px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   
+  gap: 25px;
+}
+.gallery img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  transition: opacity .3s ease;
+}
+.gallery img:hover {
+  opacity: .85;
+}
+
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #dfe0db;
+}
+/* ---------- FOOTER ---------- */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 28px 32px 30px;
+  background: #2b2929;
+  color: #ffffff;
+}
+
+/* left side */
+.footer-left {
+  max-width: 320px;
+}
+.footer-left h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.footer-left p {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.footer-left a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* right side */
+.footer-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+/* newsletter form */
+.newsletter {
+  display: flex;
+  gap: 6px;
+}
+.newsletter input {
+  width: 170px;
+  height: 42px;
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 13px;
+  background: #ffffff;
+  border: none;
+}
+.newsletter button {
+  width: 78px;
+  height: 42px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid #ffffff;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease;
+}
+.newsletter button:hover {
+  background: #ffffff;
+  color: #2b2929;
+}
+
+.f-insta {
+  margin-top: 102px;
+  font-size: 14px;
+  color: #ffffff;
+}
