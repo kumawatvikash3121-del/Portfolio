@@ -1,0 +1,214 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Navigation Icon..</title>
+        <style>
+            *{ margin: 0; padding: 0; box-sizing: border-box;}
+            html{
+                scroll-behavior: smooth;
+            }
+            :root {
+                --paper: #F4F7FF;
+                --white: #FFFFFF;
+                --ink:   #0E1B4D;
+                --muted: #4A5578;
+                --cobalt:#1E40D8;
+                --turquoise:#0E9F9A;
+                --marigold: #FFB627;
+                --display: 'Bricolage Grotesque', system-ui, sans-serif;
+                --body: 'Figtree', system-ui, sans-serif;
+            }
+            body{
+                background: var(--paper);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            nav{
+                /* height: 10vh; */
+                min-width: 300px;
+                /* width: 90%; */
+                padding: 11px clamp(50px,5vw,200px);
+                /* margin: auto; */
+                display: flex;align-items: center;justify-content: space-between;
+                /* background: rgba(255, 255, 255, 0.393); */
+                background: rgba(6, 6, 46, 0.92);
+                color: black;
+                position: sticky;
+                top: 0;
+                /* border-bottom: 1px solid rgba(128, 128, 128, 0.447); */
+                backdrop-filter: blur(10px);    
+                /* border-bottom: 1px solid bl; */
+            }
+            a{
+                position: relative;
+                text-decoration: none;
+                color: white;
+                font-size: clamp(20px,1vw,30px);
+                text-transform: capitalize;
+                font-weight: 800;
+                padding: 10px 20px;
+                transition: color .3s ease;
+            }
+            a::before{
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 3px;
+                background: var(--turquoise);      
+                transform: scaleX(0);          
+                transition: transform 1s ease;
+            }
+            
+            a:hover{
+                color: var(--turquoise);
+            }
+            a:hover::before{
+                transform: scaleX(1);          
+            }
+            
+            .active{
+                color: var(--turquoise);
+            }
+            .active::before{
+                transform: scaleX(1);        
+            }
+            #dropdown,.lines, .con{
+                display: none;
+            }
+            .one,.two,.three,.four,.five{
+                height: 88vh;
+                display: grid;
+                place-items: center;
+                /* border: 1px solid black; */
+                text-transform: capitalize;
+            }
+            .me{
+                color: var(--white);
+                font-size: clamp(20px,3vw,80px);
+                /* display: flex; */
+                width: 90%;
+                /* border: 1px solid black; */
+                font-weight: 900;
+            }
+            
+            @media (max-width:760px) {
+                .me{
+                    display: none;
+                }
+                .con{
+                    /* border: 1px solid black; */
+                    position: absolute;
+                    top: 0px;  
+                    z-index: -100;
+                    height: 11vh;
+                    width: 100%;
+                    /* left: 10px; */
+                    color: var(--cobalt);
+                    font-size: 30px;
+                    font-weight: 900;
+                    background: rgba(6, 6, 46, 0.92);
+                }
+                input{
+                    height: 1px;width: 1px;
+                }
+                #dropdown,.lines, .con{
+                    display: block;
+                }
+                .lines{
+                    height: 50px;
+                    width: 50px;
+                    display: flex;
+                    align-items: center;justify-content: center;
+                    flex-direction: column;
+                    gap: 5px;
+                    /* background: navy; */
+                    border-radius: 10px;
+                    /* margin-left: auto;
+                    margin-right: 40px;
+                    margin-top: 10px;
+                    margin-bottom: 10px; */
+                    margin: 10px 20px 10px auto;
+                    z-index: 100;
+                }
+                .lines span{
+                    height: 3px;
+                    width: 30px;
+                    background: white;
+                    transition: .5s;
+                    border-radius: 99px;
+                }
+                #dropdown:checked + .lines span:nth-child(1){
+                    translate: 0 8px;
+                    rotate: 500deg;
+                }
+                #dropdown:checked + .lines span:nth-child(2){
+                    opacity: 0;
+                }
+                #dropdown:checked + .lines span:nth-child(3){
+                    translate: 0 -8px;
+                    rotate: -500deg;
+                }
+                .menu{
+                    position: absolute;
+                    /* top: calc(100% + 8px); */
+                    top: 90px;
+                    right: 12px;
+                    z-index: 1;
+                    min-width: 300px;
+                    /* width: min(260px, calc(100% - 24px)); */
+                    flex-direction: column;
+                    gap: 5px;
+                    align-items: baseline;
+                    padding: 12px;
+                    /* background: white; */
+                    border-radius: 18px;
+                    border: 1px solid rgba(128, 128, 128, 0.265);
+                    box-shadow: 0 20px 40px rgba(14, 27, 77, .25);
+                    opacity: 0;
+                    visibility: hidden;
+                    transform: translateY(-10px);
+                    transition: .3s ease-in-out;
+                }
+                .menu a{
+                    width: 90%;
+                    margin: auto;
+                }
+                #dropdown:checked ~ .menu{
+                    opacity: 1;
+                    visibility: visible;
+                    /* position: sticky; */
+                }
+                #dropdown:checked ~ section{
+                    opacity: .5;
+                }
+                .web{
+                    position: absolute;
+                    padding: 15px 10px;
+                    color: white;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+                }
+            }
+
+        </style>
+    </head>
+    <body>
+        <input type="checkbox" name="" id="dropdown">
+        <label for="dropdown" class="lines"><span></span><span></span><span></span></label>
+        <label for="dropdown" class="con"><span class="web">Web<span style="color:#42c0bb ;">Lab</span></span></label>
+        <nav class="menu">
+            <span class="me">Web<span style="color:#42c0bb ;">Lab</span></span>
+            <a href="#one" class="active">home</a>
+            <a href="#two">About</a>
+            <a href="#three">Courses</a>
+            <a href="#four">Gallery</a>
+            <a href="#five">Contact</a>
+        </nav>
+        <section class="one" id="one">
+            <h1>content one</h1>
+        </section>
+    </body>
+    </html>
