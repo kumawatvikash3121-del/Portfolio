@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: rgba(255, 255, 255, 0.768);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body {
+            height: 100vh;
+            background: linear-gradient(-50deg, #ee7752, #e73c7e, #23a6d5, #23a6d5, #23d5ab);    
+            background-size: 500% 500%;
+            animation: move 12s linear infinite;
+            display: flex;align-items: center;justify-content: center;
+            overflow: hidden;
+        }
+        /* body::before{
+            content: "";
+            width: 350px;
+            aspect-ratio: 1/1;      
+            background: rgba(255, 255, 255, 0.156);
+            position: absolute;
+            top: -70px;
+            left: -100px;
+            border-radius: 50%;
+        } */
+        /* body::after{
+            content: "";
+            width: 300px;
+            aspect-ratio: 1/1;      
+            background: rgba(255, 255, 255, 0.156);
+            position: absolute;
+            bottom: -50px;
+            right: -70px;
+            border-radius: 50%;
+        } */
+        @keyframes move {
+            0%{
+                background-position: 0% 50%;
+            }
+            50%{
+                background-position: 100% 100%;
+            }
+            100%{
+                background-position: 0% 50%;
+            }
+        }
+        .block{
+            /* height: 70%; */
+            width: 50%;
+            /* background: white; */
+            display: flex;align-items: center;justify-content: center;flex-direction: column;
+            gap: 40px;
+            position: relative;
+        }
+        .cards{
+            display: flex;
+            gap: 30px;
+        }
+        .card{
+            width: 120px;
+            padding: 20px;
+            border-radius: 20px;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            background: rgba(255, 255, 255, 0.256);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.358);
+        }
+        .card:hover{
+            background: none;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.258);
+        }
+        span{
+            font-size: 20px;
+            font-weight: 700;
+        }
+        strong{
+            font-size: xx-large;
+        }
+        h1{
+            font-size: 100px;
+            text-shadow: 0 5px 10px rgba(0, 0, 0, 0.362);
+            /* box-shadow: 0 5px 10px rgba(0, 0, 0, 0.644); */
+        }
+        .loc{
+            display: flex;gap: 20px;
+        }
+        .l{
+            font-size: large;
+            padding: 10px 20px 7px 20px;
+            background: rgba(255, 255, 255, 0.74);
+            color: indigo;
+            font-weight: 700;
+            border-radius: 99px;
+        }
+        .l:hover{
+            color: white;
+            background: rgba(76, 0, 130, 0.382);
+        }
+        .circle1{ 
+            width: 350px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.100);
+            position: absolute;
+            top: -50px;
+            left: -120px;
+            z-index: -1;
+        }
+        .circle2{
+            width: 300px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.100);
+            position: absolute; 
+            bottom: -50px;
+            right: -100px;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="circle1"></div>
+    <div class="block">
+        
+        <span>ANNUAL EVENT</span>
+        <h1>Tech Fest 2026</h1>
+        <span>Coding, Design & Creativity</span>
+        <div class="cards">
+        <div class="card"><strong>12</strong><p>DAYS</p></div>
+        <div class="card"><strong>08</strong><p>HOURS</p></div>
+        <div class="card"><strong>45</strong><p>MINUTES</p></div>
+        </div>
+        <div class="loc">
+            <div class="l date">15 DEC 2026</div>
+            <div class="l time">10:00 AM</div>
+            <div class="l p">Main Auditorium</div>
+        </div>
+    </div>
+    <div class="circle2"></div>
+</body>
+</html>
