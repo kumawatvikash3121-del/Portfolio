@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Business Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;
+        }
+        .con{
+            height: 100vh;
+            background: radial-gradient(white,lightgrey);
+            display: grid;
+            place-items: center;
+        }
+        .box{
+            height: 550px;
+            width:50%;
+            max-width: 500px;
+            min-width: 320px;
+            background: linear-gradient(135deg,blue,cyan);
+            border-radius:30px;
+            /* overflow: hidden; */
+            padding: 5px;
+            display: flex;align-items: center;justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.338);
+        }
+        .inner{
+            height: 100%;width: 100%;
+            border: 1px solid rgba(128, 128, 128, 0.146);
+            /* background: rgba(255, 255, 255, 0.400); */
+            background: white;
+            /* background: linear-gradient(-45deg,white,); */
+            border-radius: 26px;
+            position: relative;
+            overflow: hidden;
+            display: flex;align-items: center;justify-content: center;flex-direction: column;gap: 20px;
+            place-items: center;
+        }
+        .inner::before{
+            content: "";
+            position: absolute;
+            top: -70%;
+            left: -70%;
+            rotate: 25deg;
+            transform: translateX(-50%);
+            height: 200%;
+            width: 50%;
+            background: linear-gradient(90deg,transparent,white,transparent);
+            transition: 1.2s ;
+        }
+        .inner:hover::before{
+            transform: translateX(650%) rotate(25deg);
+        }
+        .b{
+            height: 200px; width: 200px;
+            background: rgba(255, 255, 255, 0.468);
+            border-radius: 30px;
+        }
+         .circle{
+            width: 120px;
+            display: flex;align-items: center;justify-content: center;
+            color: white;
+            font-family: sans-serif;
+            background: linear-gradient(135deg,blue,cyan);
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            font-size: clamp(1rem,5vw,1.8rem);
+         }
+         .icons{
+            display: flex;
+            align-items: center;justify-content: space-around;
+            gap: 20px;
+         }
+         .button{
+            height: 80px;
+            width: 100px;
+            display: flex;
+            align-items: 
+            center;justify-content: 
+            center;flex-direction: column;
+            gap: 10px;
+            background: rgba(211, 211, 211, 0.255);
+            border-radius: 20px;
+            color: black;
+         }
+         .mee{
+            text-align: center;
+            line-height: 1.5;
+         }
+         h2{
+            font-size: xx-large;
+            font-family: Arial, Helvetica, sans-serif;
+         }
+         .p{
+            color: blueviolet;   
+            font-weight: 700;
+            font-family: Arial, Helvetica, sans-serif;
+         }
+         .i{
+            color: blueviolet;
+         }
+         .button:hover .i{
+           color: white;
+         }
+         .button:hover{
+           background: blueviolet;
+           color: white;
+         }
+         a{
+            text-decoration: none;
+         }
+         .loc{
+            text-align: center;
+         }
+    </style>
+</head>
+<body>
+    <div class="con">
+        <div class="box">
+            <div class="inner">
+                <div class="circle"><h1>VK</h1></div>
+                <div class="mee">
+                    <h2>Vikash Kumawat</h2>
+                <p class="p">WEB DEVELOPER</p>
+                </div>
+                <div class="icons">
+                    <a href="tel:+919672805605" class="button"><i class="i fas fa-phone fa-x "></i>Call</a>
+                    <a href="mailto:kumawatvikash3121@gmail.com" class="button"><i class="i fas fa-envelope fa-x"></i>Mail</a>
+                    <a href="wa.me/+919672805605" class="button"><i class="i fab fa-whatsapp fa-    x"></i>Whatsapp</a> 
+                </div>
+                <div class="loc">
+                    <p>Ajmer, Rajasthan, India</p>
+                    <p>www.Vikash.dev</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

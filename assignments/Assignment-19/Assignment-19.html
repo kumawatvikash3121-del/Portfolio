@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosting plan</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            background-color: whitesmoke;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family:Arial, Helvetica, sans-serif;    
+        }
+        .circle{
+            height: 8%;
+            width: 20%;
+            background: lightgray;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .card{
+            height: 70%;
+            width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .cards{
+            height: 85%;
+            width: 25%;
+            background: white;
+            border-radius: 30px;
+            padding: 40px 20px;
+            box-shadow: 20px 20px 20px lightgray;
+        }
+        .cards h3{
+            padding: 13px;
+            font-size: 2rem;
+        }
+        .cards span{
+            color: grey;
+            font-size: small;
+        }
+        .cards p{
+            padding: 5px;
+            color: gray;
+        }
+        button{
+            height: 15%;
+            width: 80%;
+            color: white;
+            border-radius: 10px;
+            margin: 20px;
+            background: rgb(14, 205, 253);
+            font-weight: 800;
+            border: none;
+            font-size: medium;
+        }
+        .c1>button{
+            height: 13%;
+            width: 75%;
+            color: white;
+            border-radius: 10px;
+            margin: 20px;
+            background: rgb(14, 205, 253);
+            font-weight: 600;
+            font-size: medium;
+            border: none;
+        }
+        .c1>.red{
+            background: red;
+        }
+        .cards h5{
+            height: 10%;
+            width: 50%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: red;
+            translate: 50% 50%;
+            color: white;
+            text-transform: uppercase;
+            font-weight: 900;
+            border-radius: 30px;
+            top: -8%;
+            left: 0;
+        }
+        body h1{
+            padding: 20px;
+        }
+        body p{
+            padding: 20px;
+        }
+        input{
+            display: none;
+        }
+        .a1,.a2{
+            /* background: white; */
+            color: black;
+            padding: 10px 15px;
+            border-radius: 30px;
+        }
+         #a1:checked + .a1{
+            background: white;
+         }
+         #a2:checked + .a2{
+            background: white;
+         }
+        .bb{
+            display: none;
+        }
+        body:has(#a2:checked) .b {
+            display: none;
+        }
+        
+        body:has(#a2:checked) .bb {
+            display: block;
+        }
+        .cards:hover{
+            transform: translatey(-5px);
+            transition:0.5s;
+        }
+        button:hover{
+            transform: scale(1.1);
+            box-shadow: 5px 5px 10px gray;
+            transition:0.5s;
+        }
+        .red:hover{
+            transform: scale(1.1);
+            box-shadow: 5px 5px 10px gray;
+            transition:0.5s;
+        }
+        .cards button{
+            margin: auto;
+            margin-top: 15%;
+        }
+        .c{
+            position: relative;
+            padding: 5px;
+            background: linear-gradient(135deg,red,yellow);
+        }
+        .c1{
+            margin: 1px 0 15px 0;
+            height: 100%;
+            border-radius: 30px;
+            width: 100%;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Choose Your Plan</h1>
+    <p>Simple pricing for every stage of your project.</p>
+    <div class="circle">
+        <input type="radio" name="change" id="a1" checked>
+        <label for="a1" class="a1">Monthly</label>
+        
+        <input type="radio" name="change" id="a2">
+        <label for="a2" class="a2">Yearly (Save 20%)</label>
+    </div>
+    <div class="card">
+        <div class="cards">
+            <h3>Basic</h3>
+            <h1 class="b">$9<span>/mo</span></h1>
+            <h1 class="bb">$86<span>/yr</span></h1><br>
+            <p>1 Website</p>
+            <p>Basic Support</p>
+            <p>1 GB Storage</p>
+            <button>Get Started</button>
+        </div>
+        <div class="c cards">
+            <div class="c1">
+                <br><br>
+                <h5>Most Populer</h5>
+                <h3>Pro</h3>
+                <h1 class="b">$19<span>/mo</span></h1>
+                <h1 class="bb">$182<span>/yr</span></h1><br>
+                <p>5 Websites</p>
+                <p>Priority Support</p>
+                <p>10 GB Storage</p>
+                <button class="red">Get Started</button>
+            </div>
+        </div>
+        <div class="cards">
+            <h3>Business</h3>
+            <h1 class="b">$39<span>/mo</span></h1>
+            <h1 class="bb">$374<span>/yr</span></h1><br>
+            <p>UNlimited Websites</p>
+            <p>24/7 Support</p>
+            <p>50 GB Storage</p>
+            <button>Get Started</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .con{
+            height: 100vh;
+        }
+        body{
+            /* background: rgba(128, 128, 128, 0.314); */
+            background: black;
+            font-family: Arial, Helvetica, sans-serif;
+            
+        }
+        .switch{
+            width: 300px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.371);
+            padding: 15px;
+            border-radius: 99px;
+        }
+        .m{
+            margin-right: auto;
+        }
+        input{
+            display: none;
+        }
+        label{
+            padding: 10px;
+            border-radius: 99px;
+
+        }
+        #month:checked + .m,
+        #year:checked + .y{
+            background: white;
+        }
+        .cards{
+            width: 90%;
+            display: flex;
+            align-items: center;justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px auto;
+        }
+        .card{
+            text-align: center;
+            min-width: 300px;
+            max-width: 350px;
+            background: white;
+            border-radius: 20px;
+            margin-top: 30px;
+            transition: .5s;
+            overflow: hidden;
+        }
+        .most{
+            position: absolute;
+            top: -32px;
+            padding: 2px 15px;
+            translate: 75% 50%;
+            background: red;
+            color: white;
+            font-weight: 800;
+            border-radius: 99px;
+            font-size: 10px;
+        }
+        .card h2{
+            font-weight: 700;
+        }
+        .card .pre{
+            line-height: 2;
+        }
+        .card big{
+            font-size: 30px;
+            font-weight: 900;
+        }
+        .st{
+            width: 80%;
+            padding: 20px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(65, 65, 195, 0.976);
+            /* border-radius: 40px; */
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 20px 0 20px 0;
+        }
+        .red{
+            background: rgba(255, 0, 0, 0.776);
+        }
+        .dummy{
+            position: absolute;
+            visibility: hidden;
+        }
+        .change{
+            display: none;
+        }
+        body:has(#year:checked) .change{
+            display: block;
+        }
+        body:has(#year:checked) .og{
+            display: none;
+        }
+        .content{
+            line-height: 1.5;
+            margin: 30px 0 -10px 0;
+            translate: 0 15%;
+            padding: 0 10px 0px 10px;
+            transition: 1s ease-out;
+            display: flex;
+            align-items: start;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .c1{         
+            background-image: url(https://thumbs.dreamstime.com/b/beautiful-view-nature-mountains-near-konigssee-lake-bavaria-germany-blue-sky-clouds-97444419.jpg);
+            background-size: 800px;
+            color: white;
+            transition: 1s;
+        }
+        .c2{         
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL5G4pRLt1feQh1CvykRGqYa0Jkdyh_Qa2a-Mw08aGLNsSWazBOoTFUpxD&s=10);
+            background-size: 800px;
+            color: white;
+            transition: 1s;
+        }
+        .c3{         
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC3r4LAtR4Vij5KkyuiQ81ZqpN-stu2nkHnJvISvcpSw&s=10);
+            background-size: 800px;
+            color: white;
+            transition: 1s;
+        }
+        .layer{
+            height: 100%;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.543);
+            height: 400px;
+            width: 350px;
+            align-content: end;
+            transition: 1s;
+        }
+        .c1:hover .content , .c2:hover .content, .c3:hover .content{
+            translate: 0 -20px;
+        }
+        .c1:hover .layer, .c2:hover .layer, .c3:hover .layer{
+            background: none;
+        }
+        .c1:hover ,.c2:hover ,.c3:hover{
+            background-size: 900px;
+        }
+        .title{
+            color: white;
+            /* border: 1px solid white; */
+            /* display: block; */
+            background-color: RED;
+            padding: 10px 15px;
+            border-radius: 20px;
+            padding: 5px;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="con">
+        <div class="cards">
+            <div class="card c1">
+                <div class="layer">
+                    <div class="content">
+                        <span class="title">NATURE</span>
+                        <h2>Mountain view</h2>
+                        <p>A Peaceful Morning in the Hills.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card c2">
+                <div class="layer">
+                    <div class="content">
+                        <span class="title">TRAVEL</span>
+                        <h2>ocean waves</h2>
+                        <p>Waves Rolling in at Sunset</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card c3">
+                <div class="layer">
+                    <div class="content">
+                        <span class="title">URBAN</span>
+                        <h2>City Light</h2>
+                        <p>The Skyline Glowing After Dark</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
